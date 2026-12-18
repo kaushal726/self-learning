@@ -1,20 +1,37 @@
+<div class="release" markdown>
+
 # DevOps
 
 ## Push, deployment and rollback
 
 After a push, GitHub shows “Saturday Night 2.0” while customers still see “Saturday Night”. Check which version is running in production and whether the deployment succeeded.
 
-```mermaid
-flowchart TD
-    A[Local change] -->|Push| B[GitHub]
-    B -->|Release process| C[Test]
-    C -->|Fail| D[Stop the release]
-    C -->|Pass| E[Build]
-    E -->|Deploy| F[V2 live]
-    F -->|Bookings fail| G[Roll back to V1]
-    G --> H[Verify bookings]
-    H -->|Bookings work again| I[Investigate the V2 failure]
-```
+<div class="release-path" markdown>
+
+### Release flow
+
+1. :material-source-branch: **Push** to GitHub
+2. :material-test-tube: **Test** changes
+3. :material-package-variant-closed: **Build** the JAR
+4. :material-rocket-launch-outline: **Deploy** V2
+
+**If tests fail**, stop the release. V1 stays live.
+
+</div>
+
+<div class="release-path" markdown>
+
+### If bookings fail after deployment
+
+1. :material-restore: **Roll back** to V1
+2. :material-check-circle-outline: **Verify** bookings
+3. :material-magnify: **Investigate** V2
+
+</div>
+
+</div>
+
+<div class="revision" markdown>
 
 | Topic | Simple explanation | Quick Revision |
 | --- | --- | --- |
@@ -23,3 +40,43 @@ flowchart TD
 | Build | Package the application for release. | Maven can produce a JAR. |
 | Deploy | Make the new version available to users. | Verify the live change. |
 | Rollback | Restore a known working release when a new version breaks bookings. | Restore V1, then check bookings. |
+
+</div>
+
+<div class="release" markdown>
+
+## Reaching a server over Wi-Fi
+
+A Mac runs Spring Boot on port `8080`. A phone joins the same Wi-Fi network. Which address should the phone use?
+
+A home router usually assigns each device a private IP address using DHCP. In this example, the Mac gets `192.168.1.8`. The address can change when the Mac joins another network.
+
+Every device also has its own loopback address, `127.0.0.1`. A request to that address stays on the device that sent it, even when Wi-Fi is off.
+
+```mermaid
+flowchart TD
+    P[Phone browser] -->|127.0.0.1:8080| L[Phone itself]
+    P -->|192.168.1.8:8080| W[Wi-Fi network]
+    W --> M[Mac on port 8080]
+```
+
+For the phone to reach the app, the app must accept connections on the Mac's Wi-Fi address. The network and firewall must also allow them.
+
+### Check both addresses on macOS
+
+| Command | What to look for |
+| --- | --- |
+| `ipconfig getifaddr en0` | The local IPv4 address if Wi-Fi uses `en0`. |
+| `ifconfig lo0` | The line `inet 127.0.0.1` shows IPv4 loopback. The line `inet6 ::1` shows its IPv6 equivalent. |
+
+</div>
+
+<div class="revision" markdown>
+
+| Address opened on the phone | Destination | Quick Revision |
+| --- | --- | --- |
+| `localhost:8080` | The phone itself | Localhost always means this device. |
+| `127.0.0.1:8080` | The phone itself over IPv4 | The request never reaches the router. |
+| `192.168.1.8:8080` | The Mac in this example | Use the Mac's current Wi-Fi IP and the application's port. |
+
+</div>
