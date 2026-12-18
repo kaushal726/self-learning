@@ -13,6 +13,7 @@ Welcome to the documentation portal. Here you'll find comprehensive guides and r
 
 ## Table of Contents
 
+- [DevOps](./tech/devops.md)
 - [GitHub Documentation](./tech/github.md)
 - [Effective Prompt Documentation](./tech/effective-prompts.md)
 - [Excel](./tech/excel.md)

@@ -51,6 +51,7 @@ exclude_docs: |
 nav:
   - Home: index.md
   - Docs: docs.md
+  - DevOps: tech/devops.md
 
 extra:
   social:
